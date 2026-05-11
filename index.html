@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>XYZ Currency Converter</title>
+    <style>
+body {
+    background-color: lightgray;
+    font-family: Arial;
+}
+
+.header {
+    max-width: 1000px;
+    height: 80%;
+    margin: 50px auto;
+    background: black;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+/* TITLE */
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+    color: antiquewhite;
+}
+
+/* this creates the overlap */
+.container {
+    background-color: white;
+    width: 80%;
+    margin: -30px auto 20px auto;
+    /* 👈 key part */
+    padding: 20px;
+    text-align: center;
+    border: 1px solid gray;
+}
+
+.field {
+    display: inline-block;
+    margin: 10px;
+}
+
+input,
+select {
+    padding: 5px;
+    width: 120px;
+}
+
+button {
+    padding: 8px;
+    margin-top: 15px;
+}
+
+.result {
+    display: inline-block;
+    margin: 10px;
+    font-size: 18px;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>XYZ - COMPANY</h1>
+        <p>CURRENCY EXCHANGE PLATFORM</p>
+    </div>
+
+    <div class="container">
+
+        <div class="field">
+            <label>Amount</label>
+            <input type="number" id="amount" value="100">
+        </div>
+        <div class="field">
+            <label>From</label>
+            <select id="from">
+                <option value="USD">USD - $</option>
+                <option value="EUR">EUR - €</option>
+                <option value="RWF">RWANDA-RWF</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>To</label>
+            <select id="to">
+                <option value="RWF">RWANDA - RWF</option>
+                <option value="USD">USD - $</option>
+                <option value="EUR">EUR - €</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <button id="convertBtn">convert</button>
+        </div>
+
+        <div class="result">
+            Result <br>
+            <span id="result">0</span>
+        </div>
+
+    </div>
+
+<script>
+        document.getElementById("convertBtn").onclick = function () {
+  let a = document.getElementById("amount").value;
+  let f = document.getElementById("from").value;
+  let t = document.getElementById("to").value;
+  let r = a;
+
+  if (f === "USD") {
+    if (t === "RWF"){
+    alert(r = a * 1300);
+    }
+    else if (t === "INR"){
+    alert(r = a * 83);
+  } 
+  else if (f === "INR") {
+    if (t === "USD"){
+    alert(r = a * 0.012);
+    }
+    else if (t === "RWF"){
+    alert(r = a * 15.5);
+    }
+  } 
+  else if (f === "RWF") {
+    if (t === "USD"){
+    alert(r = a * 0.00077);
+    }
+    else if (t === "INR"){
+    alert (r = a * 0.065);
+    }
+  }
+}
+  document.getElementById("result").innerText = Number(r).toLocaleString();
+};
+</script>
+</body>
+</html>
